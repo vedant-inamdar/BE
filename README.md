@@ -22,41 +22,16 @@ NODE_ENV=development
 FILE_UPLOAD_DESTINATION_PATH=uploads
 ```
 
-## ⚙️ Sequelize Setup
-```bash
-npx sequelize-cli init
-```
+## ⚙️ Sequelize Setup & 🚀 Scripts
 
-Move them to src/database/... and update your .sequelizerc:
-```bash
-const path = require('path');
-
-module.exports = {
-    config: path.resolve('dist', 'database', 'config', 'database.js'),
-    'models-path': path.resolve('dist', 'database', 'models'),
-    'seeders-path': path.resolve('dist', 'database', 'seeders'),
-    'migrations-path': path.resolve('dist', 'database', 'migrations')
-};
-```
-
-## 🚀 Scripts
-
-#### Development & Build
+### Development & Build
 ```bash
 npm run dev             # Start dev server with nodemon
 npm run tsc             # Compile TS
 npm run tsc-watch       # Compile TS in watch mode
 ```
 
-#### Sequelize CLI
-
-#### Generate a new migration & seede
-
-##### Generate a new migration & seede
-
-The migration file will be created in .js convert it to .ts
-
-The seeder file will be created in .js convert it to .ts
+### Generate a new migration & seeder file
 
 ```bash
 npx sequelize-cli migration:generate --name <migration_name>  # Generate a new migration
@@ -66,14 +41,13 @@ npx sequelize-cli migration:generate --name <migration_name>  # Generate a new m
 npx sequelize-cli seed:generate --name <seeder_name>  # Generate a new migration
 ```
 
-##### 🟢 Up (Apply Migrations & Seeders)
-###### 🟢 Up (Apply Migrations & Seeders)
+### 🟢 Up (Apply Migrations & Seeders)
 ```bash
 npm run dev-migrate-up       # Run all pending migrations
 npm run dev-seed-up          # Run all seeders
 ```
 
-##### 🟢 Down (Apply Migrations & Seeders)
+### 🟢 Down (Apply Migrations & Seeders)
 ```bash
 npm run dev-migrate-down     # Undo last migration
 npm run dev-migrate-down-all # Undo all
