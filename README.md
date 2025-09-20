@@ -49,11 +49,35 @@ npm run tsc-watch       # Compile TS in watch mode
 ```
 
 #### Sequelize CLI
+
+#### Generate a new migration & seede
+
+##### Generate a new migration & seede
+
+The migration file will be created in .js convert it to .ts
+
+The seeder file will be created in .js convert it to .ts
+
 ```bash
-npm run dev-migrate-up       # Run migrations
+npx sequelize-cli migration:generate --name <migration_name>  # Generate a new migration
+```
+
+```bash
+npx sequelize-cli seed:generate --name <seeder_name>  # Generate a new migration
+```
+
+##### 🟢 Up (Apply Migrations & Seeders)
+###### 🟢 Up (Apply Migrations & Seeders)
+```bash
+npm run dev-migrate-up       # Run all pending migrations
+npm run dev-seed-up          # Run all seeders
+```
+
+##### 🟢 Down (Apply Migrations & Seeders)
+```bash
 npm run dev-migrate-down     # Undo last migration
 npm run dev-migrate-down-all # Undo all
-npm run dev-seed-up          # Run seeders
+
 npm run dev-seed-down        # Undo last seeder
 npm run dev-seed-down-all    # Undo all seeders
 ```
