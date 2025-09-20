@@ -9,8 +9,9 @@ npm install
 ```
 
 ## 🌐 Environment Setup
-#### Create an .env.development file in the project root:
+### Create an .env.development file in the project root:
 
+#### For MySql
 ```bash
 DATABASE_HOST=localhost
 DATABASE_PORT=3306
@@ -21,18 +22,29 @@ DATABASE_PASSWORD=your_password
 NODE_ENV=development
 FILE_UPLOAD_DESTINATION_PATH=uploads
 ```
+#### For Postgres
+```bash
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_DIALECT=postgres
+DATABASE_NAME=your_database_name
+DATABASE_USER=your_username
+DATABASE_PASSWORD=your_password
+NODE_ENV=development
+FILE_UPLOAD_DESTINATION_PATH=uploads
+```
 
 ## ⚙️ Sequelize Setup & 🚀 Scripts
 
 ### Development & Build
 ```bash
-npm run dev             # Start dev server with nodemon
-```
-```bash
 npm run tsc             # Compile TS
 ```
 ```bash
 npm run tsc-watch       # Compile TS in watch mode
+```
+```bash
+npm run dev             # Start dev server with nodemon (Compile and run)
 ```
 
 ### Generate a new migration & seeder file
@@ -41,7 +53,7 @@ npm run tsc-watch       # Compile TS in watch mode
 npx sequelize-cli migration:generate --name <migration_name>  # Generate a new migration
 ```
 ```bash
-npx sequelize-cli seed:generate --name <seeder_name>  # Generate a new migration
+npx sequelize-cli seed:generate --name <seeder_name>          # Generate a new migration
 ```
 
 ### 🟢 Up (Apply Migrations & Seeders)
