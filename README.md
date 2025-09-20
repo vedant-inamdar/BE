@@ -15,9 +15,9 @@ npm install
 DATABASE_HOST=localhost
 DATABASE_PORT=3306
 DATABASE_DIALECT=mysql
-DATABASE_NAME=
+DATABASE_NAME=your_database_name
 DATABASE_USER=root
-DATABASE_PASSWORD=
+DATABASE_PASSWORD=your_password
 NODE_ENV=development
 FILE_UPLOAD_DESTINATION_PATH=uploads
 ```
@@ -27,7 +27,11 @@ FILE_UPLOAD_DESTINATION_PATH=uploads
 ### Development & Build
 ```bash
 npm run dev             # Start dev server with nodemon
+```
+```bash
 npm run tsc             # Compile TS
+```
+```bash
 npm run tsc-watch       # Compile TS in watch mode
 ```
 
@@ -36,7 +40,6 @@ npm run tsc-watch       # Compile TS in watch mode
 ```bash
 npx sequelize-cli migration:generate --name <migration_name>  # Generate a new migration
 ```
-
 ```bash
 npx sequelize-cli seed:generate --name <seeder_name>  # Generate a new migration
 ```
@@ -44,14 +47,21 @@ npx sequelize-cli seed:generate --name <seeder_name>  # Generate a new migration
 ### 🟢 Up (Apply Migrations & Seeders)
 ```bash
 npm run dev-migrate-up       # Run all pending migrations
+```
+```bash
 npm run dev-seed-up          # Run all seeders
 ```
 
 ### 🟢 Down (Apply Migrations & Seeders)
 ```bash
 npm run dev-migrate-down     # Undo last migration
+```
+```bash
 npm run dev-migrate-down-all # Undo all
-
+```
+```bash
 npm run dev-seed-down        # Undo last seeder
+```
+```bash
 npm run dev-seed-down-all    # Undo all seeders
 ```
