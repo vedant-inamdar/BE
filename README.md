@@ -75,7 +75,7 @@ npm run dev-migrate-up       # Run all pending migrations
 npm run dev-seed-up          # Run all seeders
 ```
 
-### 🟢 Down (Apply Migrations & Seeders)
+### seeders 🔴 Down (Apply Migrations & Seeders)
 
 ```bash
 npm run dev-migrate-down     # Undo last migration
@@ -97,10 +97,39 @@ npm run dev-seed-down-all    # Undo all seeders
 
 ### The source code of the project resides inside the src folder.
 
-src/ ├── api/ │ ├── api.controller.ts │ ├── api.router.ts │ └── api.service.ts ├── constants/ │ └──
-index.ts ├── cryptography/ │ └── index.ts ├── database/ │ ├── config/ │ │ └── config.ts │ ├──
-migrations/ │ │ └── <migration-files> │ ├── models/ │ │ └── <model-files> │ ├── scripts/ │ │ └──
-<script-files> │ └── seeders/ │ └── <seeder-files> ├── docs/ │ └── <documentation-files> ├──
-httpErrorClasses/ │ └── <custom-error-classes> ├── middleware/ │ └── <middleware-files> ├── routes/
-│ └── <route-files> ├── types/ │ └── types.d.ts ├── utils/ │ └── <utility-functions> └──
-validations/ └── <validation-files>
+```
+src/
+├── api/
+│   ├── api.controller.ts
+│   ├── api.router.ts
+│   └── api.service.ts
+├── constants/
+│   └── index.ts
+├── cryptography/
+│   └── index.ts
+├── database/
+│   ├── config/
+│   │   └── config.ts
+│   ├── migrations/
+│   │   └── <migration-files>
+│   ├── models/
+│   │   └── <model-files>
+│   ├── scripts/
+│   │   └── <script-files>
+│   └── seeders/
+│       └── <seeder-files>
+├── docs/
+│   └── <documentation-files>
+├── httpErrorClasses/
+│   └── <custom-error-classes>
+├── middleware/
+│   └── <middleware-files>
+├── routes/
+│   └── <route-files>
+├── types/
+│   └── types.d.ts
+├── utils/
+│   └── <utility-functions>
+└── validations/
+    └── <validation-files>
+```
