@@ -125,7 +125,7 @@ src/
 ├── middleware/
 │   └── <middleware-files>
 ├── routes/
-│   └── <route-files>
+│   └── index.ts
 ├── types/
 │   └── types.d.ts
 ├── utils/
