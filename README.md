@@ -11,7 +11,7 @@ npm install
 ## 🌐 Environment Setup
 ### Create an .env.development file in the project root:
 
-#### For MySql
+#### For MySQL
 ```bash
 DATABASE_HOST=localhost
 DATABASE_PORT=3306
