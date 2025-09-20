@@ -75,7 +75,7 @@ npm run dev-migrate-up       # Run all pending migrations
 npm run dev-seed-up          # Run all seeders
 ```
 
-### seeders 🔴 Down (Apply Migrations & Seeders)
+### 🔴 Down (Apply Migrations & Seeders)
 
 ```bash
 npm run dev-migrate-down     # Undo last migration
