@@ -1,6 +1,8 @@
 node_modules
 dist
 .env.test
+.env.production
+.env.uat
 .env.development
 logs
 uploads
