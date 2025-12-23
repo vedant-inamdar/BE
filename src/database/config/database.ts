@@ -21,11 +21,30 @@ export = {
         host: process.env.DATABASE_HOST,
         dialect: process.env.DATABASE_DIALECT
     },
+    uat: {
+        username: process.env.DATABASE_USER,
+        password: process.env.DATABASE_PASSWORD,
+        database: process.env.DATABASE_NAME,
+        host: process.env.DATABASE_HOST,
+        dialect: process.env.DATABASE_DIALECT,
+        dialectOptions: {
+            ssl: {
+                require: true,
+                rejectUnauthorized: false
+            }
+        }
+    },
     production: {
         username: process.env.DATABASE_USER,
         password: process.env.DATABASE_PASSWORD,
         database: process.env.DATABASE_NAME,
         host: process.env.DATABASE_HOST,
-        dialect: process.env.DATABASE_DIALECT
+        dialect: process.env.DATABASE_DIALECT,
+        dialectOptions: {
+            ssl: {
+                require: true,
+                rejectUnauthorized: false
+            }
+        }
     }
 };
