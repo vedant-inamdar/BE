@@ -1,50 +1,31 @@
+import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-
 import { applicationModeConstants } from '../../constants/applicationModeConstants';
 
-/* based on the node environment set using cross-env, we will pick the environment variable. */
-const env = process.env.NODE_ENV ? process.env.NODE_ENV : applicationModeConstants.DEVELOPMENT;
+/* 1. Load the correct environment variables based on NODE_ENV */
+const env = process.env.NODE_ENV || applicationModeConstants.DEVELOPMENT;
+
+// Loads .env.development, .env.production, etc.
 dotenv.config({ path: `.env.${env}` });
 
-export = {
-    development: {
-        username: process.env.DATABASE_USER,
-        password: process.env.DATABASE_PASSWORD,
-        database: process.env.DATABASE_NAME,
-        host: process.env.DATABASE_HOST,
-        dialect: process.env.DATABASE_DIALECT
-    },
-    test: {
-        username: process.env.DATABASE_USER,
-        password: process.env.DATABASE_PASSWORD,
-        database: process.env.DATABASE_NAME,
-        host: process.env.DATABASE_HOST,
-        dialect: process.env.DATABASE_DIALECT
-    },
-    uat: {
-        username: process.env.DATABASE_USER,
-        password: process.env.DATABASE_PASSWORD,
-        database: process.env.DATABASE_NAME,
-        host: process.env.DATABASE_HOST,
-        dialect: process.env.DATABASE_DIALECT,
-        dialectOptions: {
-            ssl: {
-                require: true,
-                rejectUnauthorized: false
-            }
+/* 2. Create the connection function */
+const connectDB = async (): Promise<void> => {
+    try {
+        const mongoURI = process.env.MONGO_URI;
+
+        if (!mongoURI) {
+            throw new Error(`❌ MONGO_URI is missing in .env.${env} file`);
         }
-    },
-    production: {
-        username: process.env.DATABASE_USER,
-        password: process.env.DATABASE_PASSWORD,
-        database: process.env.DATABASE_NAME,
-        host: process.env.DATABASE_HOST,
-        dialect: process.env.DATABASE_DIALECT,
-        dialectOptions: {
-            ssl: {
-                require: true,
-                rejectUnauthorized: false
-            }
-        }
+
+        const conn = await mongoose.connect(mongoURI);``
+
+        console.log(`✅ MongoDB Connected: ${conn.connection.host} [Environment: ${env}]`);
+    } catch (error) {
+        console.error(`❌ MongoDB Connection Error: ${(error as Error).message}`);
+
+        // Exit process with failure
+        process.exit(1);
     }
 };
+
+export default connectDB;

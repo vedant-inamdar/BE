@@ -1,33 +1,47 @@
-import sequelize from './database/config/sequilize'; // Make sure your sequelize instance is configured correctly
-import app from './app'; // Import the express app
-import http from 'http'; // HTTP server
+import http from 'http';
+import app from './app';
+import bot from './api/bot/bot'; // Updated import: Your Bot instance
 import logger from './utils/winstonLogger';
-import moment from 'moment-timezone'; // Moment for timezone
+import moment from 'moment-timezone';
+import connectDB from './database/config/database';
 
-const NAMESPACE = '[SERVER CONNECTION]:';
+const NAMESPACE = '[SERVER]:';
 const PORT = process.env.PORT || 3000;
 
-const server = http.createServer(app); // Creating an HTTP server using the express app
+const server = http.createServer(app);
 
-moment.tz.setDefault('Asia/Kolkata'); // Set the default timezone
+moment.tz.setDefault('Asia/Kolkata');
 
 if (require.main === module) {
     (async () => {
         try {
-            // Authenticate with the database before starting the server
-            await sequelize.authenticate(); // Make sure sequelize is properly set up in ./database/config/sequelize.ts
-            logger.info(`${NAMESPACE} Database connected successfully`);
+            // 1. Connect to MongoDB
+            await connectDB();
+            logger.info(`${NAMESPACE} MongoDB connected successfully`);
 
-            // Start the server after the database authentication
+            // 2. Start the Express HTTP Server
+            // We start this first so the health check endpoint is live
             server.listen(PORT, () => {
                 logger.info(`${NAMESPACE} Server started on port ${PORT}`);
             });
+
+            // 3. Start the Telegram Bot
+            console.log('🚀 Starting Bot...');
+
+            // Handle graceful shutdown for the Bot
+            process.once('SIGINT', () => bot.stop());
+            process.once('SIGTERM', () => bot.stop());
+
+            // Start polling (this keeps the process alive)
+            // Telegraf launch
+            bot.launch().then(() => {
+                console.log('✅ Telegraf Bot is running...');
+            });
         } catch (error: unknown) {
             logger.error(
-                `${NAMESPACE} Unable to start the server: ${
-                    error instanceof Error ? error.message : error
-                }`
+                `${NAMESPACE} Startup Error: ${error instanceof Error ? error.message : error}`
             );
+            process.exit(1);
         }
     })();
 }
