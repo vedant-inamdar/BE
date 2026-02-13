@@ -19,7 +19,7 @@ const sequelizeConfig: any = {
     }
 };
 
-if (env === applicationModeConstants.UAT || env === applicationModeConstants.PRODUCTION) {
+if (env === applicationModeConstants.STG || env === applicationModeConstants.PRODUCTION) {
     sequelizeConfig.dialectOptions = {
         ssl: {
             require: true,

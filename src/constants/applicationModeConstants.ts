@@ -1,6 +1,5 @@
 export enum applicationModeConstants {
     DEVELOPMENT = 'development',
-    TEST = 'test',
-    UAT = 'uat',
+    STG = 'stg',
     PRODUCTION = 'production'
 }

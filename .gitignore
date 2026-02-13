@@ -2,7 +2,7 @@ node_modules
 dist
 .env.test
 .env.production
-.env.uat
+.env.stg
 .env.development
 logs
 uploads
